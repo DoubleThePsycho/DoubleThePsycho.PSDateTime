@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+  <command:command>
+    <command:details>
+      <command:name>Convert-TimeSpanToString</command:name>
+      <maml:description>
+        <maml:para>Converts a TimeSpan object to a readable duration string.</maml:para>
+      </maml:description>
+      <command:verb>Convert</command:verb>
+      <command:noun>TimeSpanToString</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Convert-TimeSpanToString function converts a System.TimeSpan value into a human-readable string.</maml:para>
+      <maml:para>The output uses full unit names such as weeks, days, hours, minutes, and seconds. Units with a value of zero are omitted from the result.</maml:para>
+      <maml:para>Milliseconds are excluded by default, but can be included by using the Milliseconds parameter.</maml:para>
+      <maml:para>The function converts full days into weeks and remaining days. For example, a TimeSpan of 10 days is returned as 1 week, 3 days.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Convert-TimeSpanToString</maml:name>
+        <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Milliseconds</maml:name>
+          <maml:description>
+            <maml:para>Includes milliseconds in the output.</maml:para>
+            <maml:para>By default, milliseconds are omitted.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>TimeSpan</maml:name>
+          <maml:description>
+            <maml:para>Specifies the TimeSpan value to convert.</maml:para>
+            <maml:para>This parameter is mandatory and accepts pipeline input.</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Milliseconds</maml:name>
+        <maml:description>
+          <maml:para>Includes milliseconds in the output.</maml:para>
+          <maml:para>By default, milliseconds are omitted.</maml:para>
+        </maml:description>
+        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>TimeSpan</maml:name>
+        <maml:description>
+          <maml:para>Specifies the TimeSpan value to convert.</maml:para>
+          <maml:para>This parameter is mandatory and accepts pipeline input.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <dev:name>System.TimeSpan</dev:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>You can pipe a TimeSpan object to this function.</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <dev:name>System.String</dev:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Returns a readable duration string.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>This function was originally created as a helper for another project,
+but it has no dependencies and works well as a standalone utility.
+
+If the supplied TimeSpan contains only zero-value components, the function returns
+an empty string.
+
+Disclaimer:
+	The code is provided "as is", with all possible faults,
+	defects or errors, and without warranty of any kind.
+	Use this script at your own risk.
+
+(c) DoubleThePsycho Development.</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Convert-TimeSpanToString -TimeSpan ([TimeSpan]::FromMinutes(90))</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Converts a TimeSpan of 90 minutes into a readable string.</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Output:
+1 hour, 30 minutes</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Convert-TimeSpanToString -TimeSpan ([TimeSpan]::FromDays(10))</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Converts a TimeSpan of 10 days into weeks and days.</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Output:
+1 week, 3 days</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>[TimeSpan]::FromMilliseconds(1500) | Convert-TimeSpanToString -Milliseconds</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Converts a TimeSpan from the pipeline and includes milliseconds.</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Output:
+1 second, 500 milliseconds</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 4 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>$Duration = New-TimeSpan -Start '2024-01-01 01:00' -End '2024-01-03 04:30'</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Convert-TimeSpanToString -TimeSpan $Duration</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the duration between two dates as a readable string.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 5 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Convert-TimeSpanToString -TimeSpan '15.23:45:01.0332982' -Milliseconds</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Converts a TimeSpan value with days, hours, minutes, seconds, and fractional seconds
+into a readable string, including milliseconds.</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Output:
+2 weeks, 1 day, 23 hours, 45 minutes, 1 second, 33 milliseconds</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <command:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Developer's Github: https://github.com/DoubleThePsycho</maml:linkText>
+        <command:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+</helpItems>

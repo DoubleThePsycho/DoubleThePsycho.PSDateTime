@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+  <command:command>
+    <command:details>
+      <command:name>Test-TimeRange</command:name>
+      <maml:description>
+        <maml:para>Tests whether the current time is within a specified time range.</maml:para>
+      </maml:description>
+      <command:verb>Test</command:verb>
+      <command:noun>TimeRange</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Test-TimeRange function checks whether the current time falls within a specified start and end time.</maml:para>
+      <maml:para>The function supports both same-day ranges, such as 01:00 to 07:00, and overnight ranges, such as 22:00 to 07:00.</maml:para>
+      <maml:para>The start and end times are both inclusive.</maml:para>
+      <maml:para>For example: 	01:00 to 07:00 means 01:00 through 07:00.</maml:para>
+      <maml:para>If Start and End are the same value, the function treats the range as a full-day match and returns True.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Test-TimeRange</maml:name>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>End</maml:name>
+          <maml:description>
+            <maml:para>Specifies the end of the time range.</maml:para>
+            <maml:para>The value must be a valid TimeSpan between 00:00 and 23:59:59.999.</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>Start</maml:name>
+          <maml:description>
+            <maml:para>Specifies the start of the time range.</maml:para>
+            <maml:para>The value must be a valid TimeSpan between 00:00 and 23:59:59.999.</maml:para>
+          </maml:description>
+          <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>End</maml:name>
+        <maml:description>
+          <maml:para>Specifies the end of the time range.</maml:para>
+          <maml:para>The value must be a valid TimeSpan between 00:00 and 23:59:59.999.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>Start</maml:name>
+        <maml:description>
+          <maml:para>Specifies the start of the time range.</maml:para>
+          <maml:para>The value must be a valid TimeSpan between 00:00 and 23:59:59.999.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.TimeSpan</command:parameterValue>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <dev:name>None.</dev:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>This function does not accept pipeline input.</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <dev:name>System.Boolean</dev:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Returns True if the current time is within the specified time range.
+Returns False if the current time is outside the specified time range.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>This function was originally created as a helper for another project,
+but it has no dependencies and works well as a standalone utility.
+
+Disclaimer:
+	The code is provided "as is", with all possible faults,
+	defects or errors, and without warranty of any kind.
+	Use this script at your own risk.
+
+(c) DoubleThePsycho Development.</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Test-TimeRange -Start '01:00' -End '07:00'</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns True if the current time is between 01:00 and 07:00.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>if (Test-TimeRange -Start '01:00' -End '07:00') {</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>.\Run-NightlyScript.ps1
+}</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Runs a script only if the current time is within the specified time range.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Test-TimeRange -Start '22:00' -End '07:00'</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns True if the current time is between 22:00 and 07:00, crossing midnight.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 4 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Test-TimeRange -Start '00:00' -End '00:00'</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns True because identical Start and End values are treated as a full-day match.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <command:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Developer's Github: https://github.com/DoubleThePsycho</maml:linkText>
+        <command:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+</helpItems>

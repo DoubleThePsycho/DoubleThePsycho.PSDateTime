@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+  <command:command>
+    <command:details>
+      <command:name>Get-DateInfo</command:name>
+      <maml:description>
+        <maml:para>Gets additional date information or tests whether a date falls on a weekday or weekend.</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>DateInfo</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-DateInfo function returns selected information about a specified date.</maml:para>
+      <maml:para>By default, the function returns the supplied date, or the current date and time if no date is provided. Optional switches can be used to return the day of the week, the day of the year, or a Boolean value indicating whether the date is a weekday or weekend.</maml:para>
+      <maml:para>Weekday and weekend checks are performed using the System.DayOfWeek enum, making the function independent of localized day names.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-DateInfo</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Date</maml:name>
+          <maml:description>
+            <maml:para>Specifies the date to evaluate.</maml:para>
+            <maml:para>If this parameter is omitted, the current date and time is used.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="true">System.DateTime</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-DateInfo</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Date</maml:name>
+          <maml:description>
+            <maml:para>Specifies the date to evaluate.</maml:para>
+            <maml:para>If this parameter is omitted, the current date and time is used.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="true">System.DateTime</command:parameterValue>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>DayOfWeek</maml:name>
+          <maml:description>
+            <maml:para>Returns the day of the week for the specified date.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-DateInfo</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Date</maml:name>
+          <maml:description>
+            <maml:para>Specifies the date to evaluate.</maml:para>
+            <maml:para>If this parameter is omitted, the current date and time is used.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="true">System.DateTime</command:parameterValue>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>DayOfYear</maml:name>
+          <maml:description>
+            <maml:para>Returns the numeric day of the year for the specified date.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-DateInfo</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Date</maml:name>
+          <maml:description>
+            <maml:para>Specifies the date to evaluate.</maml:para>
+            <maml:para>If this parameter is omitted, the current date and time is used.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="true">System.DateTime</command:parameterValue>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>IsWeekDay</maml:name>
+          <maml:description>
+            <maml:para>Returns True if the specified date falls on Monday through Friday.
+Returns False if the date falls on Saturday or Sunday.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-DateInfo</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Date</maml:name>
+          <maml:description>
+            <maml:para>Specifies the date to evaluate.</maml:para>
+            <maml:para>If this parameter is omitted, the current date and time is used.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="true">System.DateTime</command:parameterValue>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>IsWeekEnd</maml:name>
+          <maml:description>
+            <maml:para>Returns True if the specified date falls on Saturday or Sunday.
+Returns False if the date falls on Monday through Friday.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Date</maml:name>
+        <maml:description>
+          <maml:para>Specifies the date to evaluate.</maml:para>
+          <maml:para>If this parameter is omitted, the current date and time is used.</maml:para>
+        </maml:description>
+        <command:parameterValue required="false" variableLength="true">System.DateTime</command:parameterValue>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>DayOfWeek</maml:name>
+        <maml:description>
+          <maml:para>Returns the day of the week for the specified date.</maml:para>
+        </maml:description>
+        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>DayOfYear</maml:name>
+        <maml:description>
+          <maml:para>Returns the numeric day of the year for the specified date.</maml:para>
+        </maml:description>
+        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>IsWeekDay</maml:name>
+        <maml:description>
+          <maml:para>Returns True if the specified date falls on Monday through Friday.
+Returns False if the date falls on Saturday or Sunday.</maml:para>
+        </maml:description>
+        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>IsWeekEnd</maml:name>
+        <maml:description>
+          <maml:para>Returns True if the specified date falls on Saturday or Sunday.
+Returns False if the date falls on Monday through Friday.</maml:para>
+        </maml:description>
+        <command:parameterValue required="false" variableLength="true">System.Management.Automation.SwitchParameter</command:parameterValue>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <dev:name>None.</dev:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>This function does not currently accept pipeline input.</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <dev:name>System.DateTime</dev:name>
+        </dev:type>
+        <maml:description>
+          <maml:para />
+        </maml:description>
+      </command:returnValue>
+      <command:returnValue>
+        <dev:type>
+          <dev:name>System.DayOfWeek</dev:name>
+        </dev:type>
+        <maml:description>
+          <maml:para />
+        </maml:description>
+      </command:returnValue>
+      <command:returnValue>
+        <dev:type>
+          <dev:name>System.Int32</dev:name>
+        </dev:type>
+        <maml:description>
+          <maml:para />
+        </maml:description>
+      </command:returnValue>
+      <command:returnValue>
+        <dev:type>
+          <dev:name>System.Boolean</dev:name>
+        </dev:type>
+        <maml:description>
+          <maml:para />
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>This function was originally created as a helper for another project,
+but it has no dependencies and works well as a standalone utility.
+
+Disclaimer:
+	The code is provided "as is", with all possible faults,
+	defects or errors, and without warranty of any kind.
+	Use this script at your own risk.
+
+(c) DoubleThePsycho Development.</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Get-DateInfo</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the current date and time.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Get-DateInfo -Date '2024-01-01' -DayOfWeek</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the day of the week for January 1, 2024.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Get-DateInfo -Date '2024-01-01' -DayOfYear</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns the day number of the year for January 1, 2024.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 4 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Get-DateInfo -Date '2024-01-06' -IsWeekEnd</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns True if January 6, 2024 falls on a weekend.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 5 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>Get-DateInfo -Date '2024-01-03' -IsWeekDay</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns True if January 3, 2024 falls on a weekday.</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <command:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Developer's Github: https://github.com/DoubleThePsycho</maml:linkText>
+        <command:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+</helpItems>
